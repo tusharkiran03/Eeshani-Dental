@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eeshani Dental Clinic Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15908f">
+<style>
+:root{--bg:#f3f4f8;--card:#fff;--tx:#161a2b;--mut:#6a7089;--bd:#e1e4ee;--pri:#15908f;--prit:#fff;--ok:#0f9d6b;--warn:#d98300;--bad:#d6334a;--chip:color-mix(in srgb,var(--pri) 12%,var(--card));
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c1f2b;--tx:#eef0f8;--mut:#9aa1ba;--bd:#2c3042;--pri:#3cc4c2;--prit:#0d1020;--chip:color-mix(in srgb,var(--pri) 18%,var(--card));color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--tx:#eef0f8;--mut:#9aa1ba;--bd:#2c3042;--pri:#3cc4c2;--prit:#0d1020;--chip:color-mix(in srgb,var(--pri) 18%,var(--card));color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:0}h2{font-size:15px;margin:18px 16px 8px}
+.sub{font-size:12px;color:var(--mut)}
+main{padding:0 12px 12px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.t{font-weight:600}.m{color:var(--mut);font-size:13px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:10px;padding:9px 13px;background:var(--chip);cursor:pointer}
+button.p{background:var(--pri);color:var(--prit);font-weight:600}
+button.d{background:transparent;color:var(--bad)}
+button.s{padding:6px 10px;font-size:13px}
+a.btn{display:inline-block;border-radius:10px;padding:6px 10px;font-size:13px;background:var(--chip);color:var(--tx);text-decoration:none}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--chip);font-size:13px;border:0}
+.chip.on{background:var(--pri);color:var(--prit)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--chip)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;font-size:11px;color:var(--mut);padding:6px 2px;border-radius:8px}
+nav button.on{color:var(--pri);font-weight:700}
+nav button i{display:block;font-style:normal;font-size:19px}
+.fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:99px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+#ov.on{display:flex}
+#sh{background:var(--card);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{text-align:center;color:var(--mut);padding:28px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.cal i{text-align:center;font-style:normal;font-size:11px;color:var(--mut)}
+.day{position:relative;padding:10px 0;border-radius:10px;background:var(--card);border:1px solid var(--bd)}
+.day.tdy{border-color:var(--pri)}.day.on{background:var(--pri);color:var(--prit)}
+.day em{position:absolute;top:1px;right:4px;font-size:10px;font-style:normal;color:var(--warn);font-weight:700}
+.day.on em{color:var(--prit)}
+@media print{nav,.fab,header button,#ov,.chips,.row button,.btn,[data-adv],[data-fd]{display:none!important}body{background:#fff;color:#000;padding:0}.card,.stat{break-inside:avoid;border-color:#bbb;background:#fff}main{max-width:none}}
+
+details{margin-top:10px}summary{color:var(--pri);cursor:pointer}
+.lh{text-align:center;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-bottom:8px}
+.lhn{font-weight:800;font-size:16px;line-height:1.25}
+.lht{display:inline-block;background:var(--pri);color:var(--prit);border-radius:99px;padding:2px 14px;font-size:12px;margin:5px 0;font-weight:600}
+.lha{font-size:11px;color:var(--mut)}
+.lhdocs{display:flex;gap:8px;background:color-mix(in srgb,var(--pri) 12%,transparent);border-radius:10px;padding:8px;margin:8px 0;text-align:center}
+.lhd1{flex:1;font-size:11px}.lhd1 b{font-size:13px}
+.lhs{display:inline-block;background:var(--pri);color:var(--prit);border-radius:99px;padding:3px 12px;font-size:11px;font-weight:600}
+.rxl{display:flex;justify-content:space-between;gap:10px;margin:6px 0;flex-wrap:wrap}
+.rxl u{text-decoration:none;border-bottom:1px solid var(--tx);padding:0 6px;min-width:70px;display:inline-block}
+.rxh{font-weight:700;margin:12px 0 4px}
+.rxc span{display:inline-block;margin:2px 12px 2px 0;font-size:13px}
+.rxt{white-space:pre-wrap;border-bottom:1px solid var(--tx);min-height:22px}
+.tcw{margin:6px 0}.tcr{display:flex;align-items:center}.tcr+.tcr{border-top:1px solid var(--tx)}
+.tch{display:flex;flex:1}.tcb{width:2px;background:var(--tx);align-self:stretch;margin:0 2px}
+b.tc{flex:1;text-align:center;font-weight:700;padding:8px 0;font-size:13px;min-width:0;border-radius:5px;border:1px solid transparent}
+b.tc[data-th]{cursor:pointer}b.tc.on{background:var(--pri);color:var(--prit)}
+.cks{display:flex;flex-wrap:wrap;margin-bottom:6px}
+label.ck{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:14px;color:var(--tx)}
+label.ck input{width:auto}
+.foot{text-align:center;font-weight:700;border-top:2px solid var(--pri);margin-top:14px;padding-top:6px;font-size:12px;letter-spacing:.03em}
+.sw{width:36px;height:36px;border-radius:99px;border:2px solid var(--bd);padding:0}
+.ponly{display:none}.noprint{}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ponly{display:block}.noprint{display:none!important}body.psheet header,body.psheet main,body.psheet .fab,body.psheet #lh{display:none!important}body.psheet #ov{position:static;display:block!important;background:none}body.psheet #sh{max-height:none;overflow:visible;padding:0;border-radius:0}body.psheet #sh .grid{display:none}}
+.csbar{padding:0 16px 4px;max-width:720px;margin:0 auto}.csbar select{font-weight:600}
+.day{padding-bottom:14px}.dots{position:absolute;left:0;right:0;bottom:3px;text-align:center;line-height:6px}
+.dots u{display:inline-block;width:6px;height:6px;border-radius:9px;margin:0 1px}
+@media print{.csbar{display:none!important}}
+#lk{position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;padding:24px}
+.lkb{width:100%;max-width:320px;text-align:center}#lkp{text-align:center;font-size:26px;letter-spacing:10px;margin:14px 0 6px}
+@media print{#lk{display:none!important}}
+body.staff #bk,body.staff #rs,body.staff .csbar{display:none}
+body.nobill .bill,body.nobill #o3{display:none}
+</style>
+</head>
+<body>
+<div id="lk" style="display:none"><div class="lkb"><h1>🔒 Locked</h1><div class="m">Enter your PIN to open the app</div><input id="lkp" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="lkm" class="m" style="color:var(--bad);min-height:20px"></div><button class="p" id="lku" style="width:100%">Unlock</button></div></div>
+<div class="ponly" id="lh"></div>
+<header><div><h1 id="hn">🦷 Eeshani Dental</h1><div class="sub" id="mode">Starting…</div></div><button class="s" id="pgp">Print</button> <button class="s" id="bk">Backup</button> <button class="s" id="rs">Restore</button><input type="file" id="rf" accept=".json,application/json" hidden></header>
+<div class="csbar"><select id="cs"></select></div>
+<main id="app"></main>
+<button class="p fab" id="fab">＋ New</button>
+<nav id="nav"></nav>
+<div id="ov"><div id="sh"></div></div>
+<script>
+(function(){
+var COLS=['patients','appts','followups','bills','docs','labs','exps','procs','cfg','rx','clinics','visits','payouts','bin'];
+var SCOPED=['patients','appts','followups','bills','docs','labs','exps','rx','bin'],GL=['clinics','visits','payouts'];
+var S={},R={},CUR='own';
+COLS.forEach(function(c){S[c]=[];R[c]=[]});
+try{CUR=localStorage.getItem('tkdental.cur')||'own'}catch(e){}
+var tab='home',F={p:'All',a:'Today',f:'All',b:'All'},Q='',db=null,dl=null,LS='tkdental.';
+var DOC='Dr. Marish Maurya';
+var APPT=['Confirmed','Arrived','With Dr','Checked Out','Cancelled','No-show'];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function td(){return ymd(new Date())}
+function tm(){var d=new Date();d.setDate(d.getDate()+1);return ymd(d)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function inr(n){return '₹'+(Math.round((n||0)*100)/100).toLocaleString('en-IN')}
+function pat(id){return S.patients.find(function(p){return p.id===id})}
+function pname(id){var p=pat(id);return p?p.name:'(deleted)'}
+function pmob(id){var p=pat(id);return p?p.mobile:''}
+function sum(a,f){return a.reduce(function(t,x){return t+(+f(x)||0)},0)}
+function net(b){return (+b.amount||0)-(+b.discount||0)}
+function paid(b){return sum(b.pays||[],function(p){return p.amt})}
+function bal(b){return net(b)-paid(b)}
+function pbal(pid){return sum(S.bills.filter(function(b){return b.pid===pid}),bal)}
+function bstat(b){var x=bal(b);return x<=0?'Paid':paid(b)>0?'Partial':'Unpaid'}
+
+/* ---------- storage: claude.ai database when signed in, else this phone ---------- */
+function lsLoad(){COLS.forEach(function(c){try{R[c]=JSON.parse(localStorage.getItem(LS+c)||'[]')}catch(e){R[c]=[]}});project()}
+function lsSave(c){try{localStorage.setItem(LS+c,JSON.stringify(R[c]))}catch(e){}}
+function save(c,o){
+  if(!o.id)o.id=uid();
+  if(SCOPED.indexOf(c)>=0&&!o.cid)o.cid=CUR;
+  if(db){return db.collection(c).doc(o.id).set(o).catch(function(e){alert('Could not save: '+(e&&e.message||e))})}
+  var i=R[c].findIndex(function(x){return x.id===o.id});if(i<0)R[c].push(o);else R[c][i]=o;lsSave(c);project();render();
+}
+function setMode(t){$('#mode').textContent=t}
+lsLoad();
+setMode('Data is stored on this phone');
+
+/* ---------- sheet (pop-up form) ---------- */
+function closeSheet(){RXD=null;document.body.classList.remove('psheet');$('#ov').classList.remove('on');$('#sh').innerHTML=''}
+function sheet(title,fields,v,onSave,onDel,extra){
+  v=v||{};
+  var h='<div class="row"><h1>'+esc(title)+'</h1><button class="s" id="x">Close</button></div>';
+  var more='',main='';
+  fields.forEach(function(f){
+    var val=v[f.k]!=null?v[f.k]:(f.d!=null?f.d:'');var el;
+    if(f.t==='select')el='<select id="f_'+f.k+'">'+f.o.map(function(o){var ov=typeof o==='object'?o[0]:o,ol=typeof o==='object'?o[1]:o;return '<option value="'+esc(ov)+'"'+(String(ov)===String(val)?' selected':'')+'>'+esc(ol)+'</option>'}).join('')+'</select>';
+    else if(f.t==='textarea')el='<textarea id="f_'+f.k+'" rows="3">'+esc(val)+'</textarea>';
+    else if(f.t==='check')el='<input type="checkbox" id="f_'+f.k+'" style="width:auto"'+(val?' checked':'')+'>';
+    else el='<input id="f_'+f.k+'" type="'+(f.t||'text')+'" value="'+esc(val)+'"'+((f.t==='tel'||f.num)?' inputmode="numeric"':'')+(f.t==='number'?' inputmode="decimal" step="any"':'')+'>';
+    var blk='<label>'+esc(f.l)+(f.r?' *':'')+'</label>'+el;
+    if(f.more)more+=blk;else main+=blk;
+  });
+  h+=main+(more?'<details><summary>Additional details</summary>'+more+'</details>':'')+(extra||'');
+  h+='<div class="row" style="margin-top:16px"><button class="p" id="sv" style="flex:1">Save</button>'+(onDel?'<button class="d" id="dl2">Delete</button>':'')+'</div>';
+  $('#sh').innerHTML=h;$('#ov').classList.add('on');
+  $('#x').onclick=closeSheet;
+  $('#sv').onclick=function(){
+    var o=Object.assign({},v);
+    for(var i=0;i<fields.length;i++){var f=fields[i],e=$('#f_'+f.k);var x=f.t==='check'?e.checked:e.value.trim();
+      if(f.r&&!x){alert(f.l+' is required');return}
+      if(f.t==='tel'&&x&&!/^\d{10}$/.test(x)){alert(f.l+' must be 10 digits');return}
+      o[f.k]=f.t==='number'?(x===''?0:+x):x}
+    closeSheet();onSave(o);
+  };
+  if(onDel)$('#dl2').onclick=function(){if(confirm('Delete this record?')){closeSheet();onDel()}};
+}
+function ptOpts(){return [['','Select patient']].concat(S.patients.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(p){return [p.id,p.code+' – '+p.name+' ('+p.mobile+')']}))}
+
+/* ---------- forms ---------- */
+function patientForm(p){
+  var isNew=!p;
+  sheet(isNew?'Register patient':'Edit patient',[
+    {k:'desig',l:'Designation',t:'select',o:['MR.','MRS.','MS.','MASTER','BABY','DR.'],d:'MR.'},
+    {k:'name',l:'Full name',r:1},
+    {k:'gender',l:'Gender',t:'select',o:['Male','Female','Other'],r:1,d:'Male'},
+    {k:'age',l:'Age',t:'number'},
+    {k:'ageUnit',l:'Age type',t:'select',o:['Year','Month','Day'],d:'Year'},
+    {k:'mobile',l:'Mobile number (10 digits)',t:'tel',r:1},
+    {k:'status',l:'Status',t:'select',o:['Active','Inactive','Deceased'],d:'Active'},
+    {k:'email',l:'Email',more:1},{k:'blood',l:'Blood group',t:'select',o:['','A+','A-','B+','B-','AB+','AB-','O+','O-'],more:1},
+    {k:'address',l:'Address',more:1},{k:'alt',l:'Alt. mobile',t:'tel',more:1},{k:'emerg',l:'Emergency contact',more:1},
+    {k:'allergies',l:'Allergies',more:1},{k:'history',l:'Medical history',t:'textarea',more:1},{k:'religion',l:'Religion',more:1},{k:'dob',l:'Date of birth',t:'date',more:1}
+  ],p,function(o){if(!o.code){o.code=nextCode();o.reg=td()}save('patients',o)},isNew?null:function(){
+    if(S.appts.concat(S.bills,S.followups).some(function(x){return x.pid===p.id})){alert('This patient has appointments, bills or reminders. Mark them Inactive instead of deleting.');return}
+    del('patients',p.id)});
+}
+function nextCode(){var pre=td().slice(0,7).replace('-',''),m=0;S.patients.forEach(function(x){if(x.code&&x.code.indexOf(pre)===0)m=Math.max(m,parseInt(x.code.slice(6),10)||0)});return pre+String(m+1).padStart(2,'0')}
+function apptForm(a,pid){
+  var dt=new Date();dt.setMinutes(0,0,0);dt.setHours(dt.getHours()+1);
+  var dv=td()+'T'+String(dt.getHours()).padStart(2,'0')+':00';
+  sheet(a?'Edit appointment':'New appointment',[
+    {k:'pid',l:'Patient',t:'select',o:ptOpts(),r:1,d:pid||''},
+    {k:'doctor',l:'Doctor',t:'select',o:docOpts(),d:DOC},
+    {k:'dt',l:'Date and time',t:'datetime-local',r:1,d:dv},
+    {k:'reason',l:'Reason'},
+    {k:'status',l:'Status',t:'select',o:APPT,d:'Confirmed'},
+    {k:'notes',l:'Doctor’s notes',t:'textarea'}
+  ],a,function(o){save('appts',o)},a?function(){del('appts',a.id)}:null);
+}
+function fuForm(f,pid){
+  sheet(f?'Edit reminder':'Add reminder',[
+    {k:'pid',l:'Patient',t:'select',o:ptOpts(),r:1,d:pid||''},
+    {k:'title',l:'Reminder',r:1},{k:'note',l:'Note'},
+    {k:'type',l:'Type',t:'select',o:['Follow-up Call','Appointment Reminder','Payment Reminder','Treatment Follow-up','Lab Work','Recall / Checkup','Other']},
+    {k:'prio',l:'Priority',t:'select',o:['High','Medium','Low'],d:'Medium'},
+    {k:'date',l:'Date',t:'date',r:1,d:td()},{k:'time',l:'Time',t:'time'},
+    {k:'status',l:'Status',t:'select',o:['Pending','Completed','Cancelled'],d:'Pending'}
+  ],f,function(o){save('followups',o)},f?function(){del('followups',f.id)}:null);
+}
+function billForm(b,pid){
+  var n=S.bills.length+1;
+  sheet(b?'Edit invoice':'New invoice',[
+    {k:'pid',l:'Patient',t:'select',o:ptOpts(),r:1,d:pid||''},
+    {k:'no',l:'Invoice no.',d:'INV-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0')},
+    {k:'date',l:'Date',t:'date',d:td()},
+    {k:'type',l:'Bill type',t:'select',o:['Dental','Consultation and General','Pharmacy','Dr Visit'],d:'Dental'},
+    {k:'proc',l:'Procedure (fills description and fee)',t:'select',o:procOpts()},
+    {k:'desc',l:'Treatment / description'},
+    {k:'amount',l:'Amount (₹)',t:'number'},{k:'discount',l:'Discount (₹)',t:'number'}
+  ],b,function(o){if(!o.pays)o.pays=[];var pr=byId(S.procs,o.proc);if(pr){if(!o.desc)o.desc=pr.name;if(!o.amount)o.amount=+pr.fee||0}delete o.proc;save('bills',o)},b?function(){del('bills',b.id)}:null);
+}
+function payForm(b){
+  sheet('Payment – '+(b.no||''),[
+    {k:'amt',l:'Amount (₹) – balance '+bal(b),t:'number',r:1,d:bal(b)>0?bal(b):0},
+    {k:'mode',l:'Mode',t:'select',o:['Cash','UPI','Card','Bank','Other']},
+    {k:'date',l:'Date',t:'date',d:td()}
+  ],null,function(o){var c=Object.assign({},b);c.pays=(b.pays||[]).concat([{amt:o.amt,mode:o.mode,date:o.date}]);save('bills',c)},null);
+}
+
+/* ---------- views ---------- */
+function fuDue(f){return f.status==='Pending'&&f.date<td()}
+function chips(key,list){return '<div class="chips">'+list.map(function(x){return '<button class="chip'+(F[key]===x?' on':'')+'" data-f="'+key+'" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'}
+function wa(m){m=String(m||'').replace(/\D/g,'');return m.length===10?'https://wa.me/91'+m:''}
+function contact(m){var w=wa(m);return (m?'<a class="btn" href="tel:'+esc(m)+'">Call</a> ':'')+(w?'<a class="btn" href="'+esc(w)+'" target="_blank" rel="noopener">WhatsApp</a>':'')}
+function apTag(s){return '<span class="tag '+(s==='Checked Out'?'ok':s==='Cancelled'||s==='No-show'?'bad':s==='Confirmed'?'':'warn')+'">'+esc(s)+'</span>'}
+function apptCard(a){
+  var d=a.dt||'';
+  return '<div class="card"><div class="row"><div><div class="t">'+esc(pname(a.pid))+'</div><div class="m">'+esc(d.slice(0,10)==td()?'Today':d.slice(0,10))+' '+esc(d.slice(11,16))+' · '+esc(a.doctor||'')+'</div>'+(a.reason?'<div class="m">'+esc(a.reason)+'</div>':'')+'</div>'+
+  '<div style="text-align:right"><button class="chip" data-adv="'+a.id+'">'+apTag(a.status)+' ›</button></div></div>'+
+  '<div class="row" style="margin-top:8px"><div>'+contact(pmob(a.pid))+'</div><button class="s" data-ea="'+a.id+'">Edit</button></div></div>';
+}
+function fuCard(f){
+  var due=fuDue(f);
+  return '<div class="card"><div class="row"><div><div class="t">'+esc(f.title)+'</div><div class="m">'+esc(pname(f.pid))+' · '+esc(pmob(f.pid))+'</div><div class="m">'+esc(f.type||'')+(f.note?' · '+esc(f.note):'')+'</div></div>'+
+  '<div style="text-align:right"><div class="m">'+esc(f.date)+' '+esc(f.time||'')+'</div><span class="tag '+(f.prio==='High'?'bad':f.prio==='Low'?'':'warn')+'">'+esc(f.prio||'')+'</span> <span class="tag '+(f.status==='Completed'?'ok':due?'bad':'')+'">'+esc(due?'Due':f.status)+'</span></div></div>'+
+  '<div class="row" style="margin-top:8px"><div>'+contact(pmob(f.pid))+'</div><div>'+(f.status==='Pending'?'<button class="s p" data-fd="'+f.id+'">Done</button> ':'')+'<button class="s" data-ef="'+f.id+'">Edit</button></div></div></div>';
+}
+function home(){
+  var t=td(),A=S.appts.filter(function(a){return (a.dt||'').slice(0,10)===t&&a.status!=='Cancelled'&&a.status!=='No-show'});
+  var done=A.filter(function(a){return a.status==='Checked Out'}).length;
+  var tomorrow=S.appts.filter(function(a){return (a.dt||'').slice(0,10)===tm()&&a.status!=='Cancelled'}).length;
+  var allp=[];S.bills.forEach(function(b){(b.pays||[]).forEach(function(p){allp.push(p)})});
+  var col=sum(allp.filter(function(p){return p.date===t}),function(p){return p.amt});
+  var billed=sum(S.bills.filter(function(b){return b.date===t}),net);
+  var due=sum(S.bills,function(b){return Math.max(bal(b),0)});var ex=sum(S.exps.filter(function(x){return x.date===t}),function(x){return +x.amt});
+  var fp=S.followups.filter(function(f){return f.status==='Pending'});
+  var h=(isStaff()?'':bkBanner()+whereCard())+'<h2>Today · '+esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'}))+'</h2><div class="grid g3">'+
+   st('Patients today',A.length)+st('Done',done)+st('In queue',A.length-done)+fin(st('Collected',inr(col))+st('Billed',inr(billed)))+st('Tomorrow',tomorrow+' appts')+'</div>'+
+   '<h2>Follow-up snapshot</h2><div class="grid g3">'+st('Total',S.followups.length)+st('Today',fp.filter(function(f){return f.date===t}).length)+st('Due',fp.filter(fuDue).length)+st('Completed',S.followups.filter(function(f){return f.status==='Completed'}).length)+st('High priority',fp.filter(function(f){return f.prio==='High'}).length)+st('Total patients',S.patients.length)+'</div>'+
+   fin('<div class="grid" style="margin-top:8px">'+st('Expense today',inr(ex))+st('Net today',inr(col-ex))+st('Outstanding receivables',inr(due))+st('Total collected',inr(sum(allp,function(p){return p.amt})))+'</div>')+
+   '<h2>Today’s appointments</h2>';
+  h+=A.length?A.sort(function(a,b){return a.dt<b.dt?-1:1}).map(apptCard).join(''):'<div class="empty">No appointments today.</div>';
+  var dl2=fp.filter(function(f){return f.date<=t}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,5);
+  h+='<h2>Follow-ups due</h2>'+(dl2.length?dl2.map(fuCard).join(''):'<div class="empty">Nothing due.</div>');
+  return h;
+}
+function st(l,v){return '<div class="stat"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>'}
+function patients(){
+  var q=Q.toLowerCase(),L=S.patients.filter(function(p){
+    if(q&&(p.name+' '+p.mobile+' '+p.code).toLowerCase().indexOf(q)<0)return false;
+    var b=pbal(p.id);
+    return F.p==='All'||(F.p==='Paid'&&b<=0)||(F.p==='Pending'&&b>0)||(F.p==='Active'&&p.status==='Active')||(F.p==='Deceased'&&p.status==='Deceased')});
+  L.sort(function(a,b){return a.name.localeCompare(b.name)});
+  return '<input id="q" placeholder="Search name, mobile or ID" value="'+esc(Q)+'">'+chips('p',canBill()?['All','Paid','Pending','Active','Deceased']:['All','Active','Deceased'])+
+   (L.length?L.map(function(p){var b=pbal(p.id);return '<div class="card" data-op="'+p.id+'"><div class="row"><div><div class="t">'+esc(p.desig||'')+' '+esc(p.name)+'</div><div class="m">'+esc(p.code)+' · '+esc(p.mobile)+' · '+esc(p.gender||'')+(p.age?', '+esc(p.age)+' '+esc(p.ageUnit||''):'')+'</div></div><div style="text-align:right">'+(b>0?'<span class="tag bad bill">Due '+inr(b)+'</span>':'')+(p.status!=='Active'?' <span class="tag">'+esc(p.status)+'</span>':'')+'</div></div></div>'}).join(''):'<div class="empty">No patients found.<br>Tap ＋ New to register one.</div>');
+}
+function openPatient(id){
+  var p=pat(id);if(!p)return;
+  var A=S.appts.filter(function(a){return a.pid===id}).sort(function(a,b){return a.dt<b.dt?1:-1}).slice(0,5);
+  var Fu=S.followups.filter(function(f){return f.pid===id}).slice(0,5),B=S.bills.filter(function(b){return b.pid===id});
+  var h='<div class="ponly">'+letterhead(true)+'</div><div class="row"><h1>'+esc(p.desig||'')+' '+esc(p.name)+'</h1><span class="noprint"><button class="s" id="pp">Print</button> <button class="s" id="x">Close</button></span></div><div class="m">'+esc(p.code)+' · '+esc(p.mobile)+(p.alt?' / '+esc(p.alt):'')+'</div><div style="margin:8px 0">'+contact(p.mobile)+'</div>'+
+   '<div class="m">'+(p.blood?'Blood: '+esc(p.blood)+' · ':'')+(p.allergies?'Allergies: '+esc(p.allergies)+' · ':'')+(p.history?'History: '+esc(p.history):'')+'</div>'+
+   (p.address?'<div class="m">'+esc(p.address)+'</div>':'')+'<div class="m bill">Balance due: <b>'+inr(Math.max(pbal(id),0))+'</b></div>'+
+   '<div class="grid" style="margin:12px 0"><button class="p" id="o1">Book appointment</button><button id="o2">Add reminder</button><button id="o3">New invoice</button><button id="o4">Edit patient</button><button id="o5">New prescription</button></div>'+
+   '<h2 style="margin-left:0">Recent appointments</h2>'+(A.length?A.map(function(a){return '<div class="m">'+esc((a.dt||'').replace('T',' '))+' · '+esc(a.status)+(a.reason?' · '+esc(a.reason):'')+'</div>'}).join(''):'<div class="m">None</div>')+
+   '<h2 style="margin-left:0">Reminders</h2>'+(Fu.length?Fu.map(function(f){return '<div class="m">'+esc(f.date)+' · '+esc(f.title)+' · '+esc(f.status)+'</div>'}).join(''):'<div class="m">None</div>')+
+   '<h2 style="margin-left:0">Invoices</h2>'+(B.length?B.map(function(b){return '<div class="m">'+esc(b.date)+' · '+esc(b.no)+' · '+inr(net(b))+' · '+bstat(b)+'</div>'}).join(''):'<div class="m">None</div>');
+  $('#sh').innerHTML=h;$('#ov').classList.add('on');$('#x').onclick=closeSheet;
+  $('#o1').onclick=function(){closeSheet();apptForm(null,id)};$('#o2').onclick=function(){closeSheet();fuForm(null,id)};
+  $('#o3').onclick=function(){closeSheet();billForm(null,id)};$('#o4').onclick=function(){closeSheet();patientForm(p)};$('#o5').onclick=function(){closeSheet();rxForm(null,id)};$('#pp').onclick=function(){doPrint('sheet',p.name)};
+}
+function appts(){
+  if(F.a==='Calendar')return calView();
+  var t=td(),L=S.appts.filter(function(a){var d=(a.dt||'').slice(0,10);return F.a==='All'||(F.a==='Today'&&d===t)||(F.a==='Upcoming'&&d>t&&['Cancelled','No-show','Checked Out'].indexOf(a.status)<0)||(APPT.indexOf(F.a)>=0&&d===t&&a.status===F.a)});
+  L.sort(function(a,b){return F.a==='All'?(a.dt<b.dt?1:-1):(a.dt<b.dt?-1:1)});
+  return chips('a',['Today','Upcoming','Calendar','All'].concat(APPT.slice(0,4)))+(L.length?L.map(apptCard).join(''):'<div class="empty">No appointments here.</div>');
+}
+function followups(){
+  var t=td(),L=S.followups.filter(function(f){return F.f==='All'||(F.f==='Today'&&f.date===t&&f.status==='Pending')||(F.f==='Due'&&fuDue(f))||(F.f==='Completed'&&f.status==='Completed')||(F.f==='High'&&f.prio==='High'&&f.status==='Pending')});
+  L.sort(function(a,b){return a.date<b.date?-1:1});
+  return chips('f',['All','Today','Due','High','Completed'])+(L.length?L.map(fuCard).join(''):'<div class="empty">No follow-up reminders found.<br>Tap ＋ New to add one.</div>');
+}
+function bills(){
+  var L=S.bills.filter(function(b){return F.b==='All'||bstat(b)===F.b}).sort(function(a,b){return a.date<b.date?1:-1});
+  var all=S.bills,tp=sum(all,paid),out=sum(all,function(b){return Math.max(bal(b),0)});
+  return '<div class="grid g3">'+st('Total paid',inr(tp))+st('Outstanding',inr(out))+st('Avg invoice',inr(all.length?sum(all,net)/all.length:0))+'</div>'+chips('b',['All','Paid','Partial','Unpaid'])+
+   (L.length?L.map(function(b){var s=bstat(b);return '<div class="card"><div class="row"><div><div class="t">'+esc(pname(b.pid))+'</div><div class="m">'+esc(b.no)+' · '+esc(b.date)+' · '+esc(b.type||'')+(b.desc?' · '+esc(b.desc):'')+'</div></div><span class="tag '+(s==='Paid'?'ok':s==='Partial'?'warn':'bad')+'">'+s+'</span></div>'+
+   '<div class="row" style="margin-top:8px"><div class="m">Net '+inr(net(b))+' · Paid '+inr(paid(b))+' · <b>Due '+inr(Math.max(bal(b),0))+'</b></div><div>'+(bal(b)>0?'<button class="s p" data-bp="'+b.id+'">Payment</button> ':'')+'<button class="s" data-pb="'+b.id+'">Receipt</button> <button class="s" data-eb="'+b.id+'">Edit</button></div></div></div>'}).join(''):'<div class="empty">No invoices yet.</div>');
+}
+function byId(a,id){return a.find(function(x){return x.id===id})}
+function docOpts(){var cl=curClinic();if(cl)return [cl.docname||'Visiting doctor'];var n=S.docs.map(function(x){return x.name});if(!n.length)n=DEFDOCS.map(function(x){return x.name});return n}
+function procOpts(){return [['','None']].concat(S.procs.map(function(p){return [p.id,p.name+' – ₹'+(p.fee||0)]}))}
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function docForm(d){
+  var f=[{k:'name',l:'Doctor name',r:1},{k:'dept',l:'Department',d:'Dental'},{k:'spec',l:'Specialization'},{k:'qual',l:'Qualification (e.g. BDS, MDS)'},{k:'phone',l:'Phone (10 digits)',t:'tel'}];
+  DAYS.forEach(function(n,i){f.push({k:'a'+i,l:'Available '+n,t:'check',d:i<5})});
+  sheet(d?'Edit doctor':'Add doctor',f,d,function(o){save('docs',o)},d?function(){del('docs',d.id)}:null);
+}
+function vDocs(){
+  return S.docs.length?S.docs.map(function(d){
+    var c=DAYS.map(function(n,i){var on=d['a'+i]!==false&&(d['a'+i]||i<5&&d['a'+i]==null);return '<span class="tag '+(on?'ok':'')+'" style="margin-right:3px">'+n[0]+'</span>'}).join('');
+    return '<div class="card"><div class="row"><div><div class="t">'+esc(d.name)+'</div><div class="m">'+esc(d.dept||'')+(d.spec?' · '+esc(d.spec):'')+(d.phone?' · '+esc(d.phone):'')+'</div></div><button class="s" data-ed="'+d.id+'">Edit</button></div><div style="margin-top:8px">'+c+'</div></div>'}).join(''):'<div class="empty">No doctors yet.<br>Tap ＋ Doctor to add one.<br><button class="p" data-sd="1" style="margin-top:10px">Add Dr. Marish Maurya and Dr. Swati Srivastava</button></div>';
+}
+var LSTAT=['With Lab','In Progress','Received','Delivered'];
+function labOver(c){return (c.status==='With Lab'||c.status==='In Progress')&&c.expected&&c.expected<td()}
+function labForm(c){
+  sheet(c?'Edit lab case':'New lab case',[
+    {k:'pid',l:'Patient',t:'select',o:ptOpts(),r:1},{k:'lab',l:'Laboratory name',r:1},
+    {k:'work',l:'Work type',t:'select',o:['Crown','Bridge','Complete Denture','Partial Denture','Veneer','Inlay / Onlay','Night Guard','Aligner','Implant Prosthesis','Other']},
+    {k:'tooth',l:'Tooth no.'},{k:'shade',l:'Shade'},{k:'sent',l:'Sent on',t:'date',d:td()},{k:'expected',l:'Expected on',t:'date'},
+    {k:'status',l:'Status',t:'select',o:LSTAT,d:'With Lab'},{k:'charge',l:'Lab charge (₹)',t:'number'},{k:'notes',l:'Notes'}
+  ],c,function(o){save('labs',o)},c?function(){del('labs',c.id)}:null);
+}
+function advLab(id){var c=Object.assign({},byId(S.labs,id)),i=LSTAT.indexOf(c.status);if(i<0||i>2)return;c.status=LSTAT[i+1];if(c.status==='Received')c.received=td();if(c.status==='Delivered')c.delivered=td();save('labs',c)}
+function vLab(){
+  var L=S.labs.filter(function(c){var f=F.l||'All';return f==='All'||(f==='Overdue'&&labOver(c))||c.status===f}).sort(function(a,b){return (a.expected||'9')<(b.expected||'9')?-1:1});
+  return chips('l',['All'].concat(LSTAT,['Overdue']))+(L.length?L.map(function(c){var o=labOver(c);
+    return '<div class="card"><div class="row"><div><div class="t">'+esc(pname(c.pid))+'</div><div class="m">'+esc(c.work||'')+(c.tooth?' · Tooth '+esc(c.tooth):'')+' · '+esc(c.lab)+'</div><div class="m">Sent '+esc(c.sent||'-')+' · Expected '+esc(c.expected||'-')+'</div></div><div style="text-align:right"><span class="tag '+(o?'bad':c.status==='Delivered'?'ok':'warn')+'">'+esc(o?'Overdue':c.status)+'</span></div></div>'+
+    '<div class="row" style="margin-top:8px"><div>'+(c.charge?'<span class="m bill">Charge '+inr(c.charge)+'</span>':'')+'</div><div>'+(c.status!=='Delivered'?'<button class="s p" data-ladv="'+c.id+'">Next ›</button> ':'')+'<button class="s" data-el="'+c.id+'">Edit</button></div></div></div>'}).join(''):'<div class="empty">No lab cases found.</div>');
+}
+function expForm(x){
+  sheet(x?'Edit expense':'Add expense',[
+    {k:'date',l:'Date',t:'date',d:td(),r:1},{k:'cat',l:'Category',t:'select',o:['Rent','Salary','Lab Charges','Dental Materials','Electricity','Maintenance','Marketing','Other']},
+    {k:'desc',l:'Description'},{k:'amt',l:'Amount (₹)',t:'number',r:1},{k:'mode',l:'Mode',t:'select',o:['Cash','UPI','Card','Bank','Other']}
+  ],x,function(o){save('exps',o)},x?function(){del('exps',x.id)}:null);
+}
+function vExps(){
+  var t=td(),mo=t.slice(0,7),L=S.exps.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return '<div class="grid">'+st('Today',inr(sum(S.exps.filter(function(x){return x.date===t}),function(x){return x.amt})))+st('This month',inr(sum(S.exps.filter(function(x){return (x.date||'').slice(0,7)===mo}),function(x){return x.amt})))+'</div>'+
+   (L.length?L.map(function(x){return '<div class="card"><div class="row"><div><div class="t">'+esc(x.cat||'')+(x.desc?' · '+esc(x.desc):'')+'</div><div class="m">'+esc(x.date)+' · '+esc(x.mode||'')+'</div></div><div><b>'+inr(x.amt)+'</b> <button class="s" data-ee="'+x.id+'">Edit</button></div></div></div>'}).join(''):'<div class="empty">No expenses recorded.</div>');
+}
+function procForm(p){
+  sheet(p?'Edit procedure':'Add procedure',[{k:'name',l:'Procedure',r:1},{k:'cat',l:'Category'},{k:'fee',l:'Standard fee (₹)',t:'number'}],p,function(o){save('procs',o)},p?function(){del('procs',p.id)}:null);
+}
+function seedProcs(){
+  [['Consultation / Examination','Diagnostic'],['Dental X-ray (IOPA)','Diagnostic'],['OPG X-ray','Diagnostic'],['Scaling and Polishing','Preventive'],['Composite Filling','Restorative'],['GIC Filling','Restorative'],['Root Canal Treatment (RCT)','Endodontics'],['Crown / Cap','Prosthodontics'],['Complete Denture','Prosthodontics'],['Simple Extraction','Oral Surgery'],['Surgical Extraction','Oral Surgery'],['Dental Implant','Implantology'],['Braces / Orthodontic Treatment','Orthodontics'],['Teeth Whitening','Cosmetic']].forEach(function(x){save('procs',{name:x[0],cat:x[1],fee:0})});
+}
+function vProcs(){
+  return (S.procs.length?'<div class="m" style="margin:6px 0">Fees fill the invoice automatically when you pick a procedure.</div>':'<div class="empty">No procedures yet.<br><button class="p" data-seed="1" style="margin-top:10px">Add common procedures</button></div>')+
+   S.procs.slice().sort(function(a,b){return (a.cat||'').localeCompare(b.cat||'')||a.name.localeCompare(b.name)}).map(function(p){return '<div class="card"><div class="row"><div><div class="t">'+esc(p.name)+'</div><div class="m">'+esc(p.cat||'')+'</div></div><div><b>'+inr(p.fee)+'</b> <button class="s" data-ep="'+p.id+'">Edit</button></div></div></div>'}).join('');
+}
+function lastVisit(id){var d='';S.appts.forEach(function(a){if(a.pid===id&&a.status==='Checked Out'&&(a.dt||'').slice(0,10)>d)d=a.dt.slice(0,10)});S.bills.forEach(function(b){if(b.pid===id&&b.date>d)d=b.date});return d}
+function vRecall(){
+  var l=new Date();l.setMonth(l.getMonth()-6);var ls=ymd(l),t=td();
+  var L=S.patients.filter(function(p){if(p.status!=='Active')return false;var v=lastVisit(p.id);if(!v||v>=ls)return false;
+    return !S.appts.some(function(a){return a.pid===p.id&&(a.dt||'').slice(0,10)>=t&&['Confirmed','Arrived','With Dr'].indexOf(a.status)>=0})}).sort(function(a,b){return lastVisit(a.id)<lastVisit(b.id)?-1:1});
+  return '<div class="m" style="margin:6px 0">Active patients whose last visit was over 6 months ago with nothing booked.</div>'+(L.length?L.map(function(p){return '<div class="card"><div class="row"><div><div class="t">'+esc(p.name)+'</div><div class="m">'+esc(p.mobile)+' · Last visit '+esc(lastVisit(p.id))+'</div></div><button class="s p" data-rm="'+p.id+'">Book</button></div><div style="margin-top:8px">'+contact(p.mobile)+'</div></div>'}).join(''):'<div class="empty">No patients due for recall.</div>');
+}
+function vBday(){
+  var m=td().slice(5,7),L=S.patients.filter(function(p){return p.status==='Active'&&p.dob&&p.dob.slice(5,7)===m}).sort(function(a,b){return a.dob.slice(8)<b.dob.slice(8)?-1:1});
+  return L.length?L.map(function(p){var a=new Date().getFullYear()-(+p.dob.slice(0,4));return '<div class="card"><div class="row"><div><div class="t">'+esc(p.name)+'</div><div class="m">'+esc(p.dob.slice(8))+'/'+m+' · turns '+a+'</div></div><div>'+contact(p.mobile)+'</div></div></div>'}).join(''):'<div class="empty">No birthdays this month.<br>Add a date of birth in the patient’s details.</div>';
+}
+function more(){
+  var s=F.m,T={docs:'Doctor schedule',lab:'Lab work',exps:'Expenses',procs:'Procedures and fees',recall:'Recall due',bday:'Birthdays this month',rx:'Prescriptions',set:'Clinic settings and theme',vis:'Visiting schedule',cln:'Visiting clinics',ern:'Visit earnings',bin:'Recycle bin'};
+  if(!s)return '<div class="grid">'+[['vis','🗓'],['cln','🏥'],['ern','💰'],['rx','📝'],['docs','🩺'],['lab','🧪'],['exps','🧾'],['procs','💊'],['recall','⏰'],['bday','🎂'],['set','🎨'],['bin','🗑']].filter(menuOk).map(function(x){return '<button class="card" data-m="'+x[0]+'" style="text-align:left;font-size:15px">'+x[1]+' '+T[x[0]]+'</button>'}).join('')+'</div>';
+  return '<div class="row" style="margin:6px 0"><button class="s" data-mb="">‹ More</button><b>'+T[s]+'</b></div>'+({docs:vDocs,lab:vLab,exps:vExps,procs:vProcs,recall:vRecall,bday:vBday,rx:vRx,set:vSet,vis:vVis,cln:vCln,ern:vErn,bin:vBin})[s]();
+}
+function fabSet(){
+  var m={home:'＋ Patient',patients:'＋ Patient',appts:'＋ Appointment',followups:'＋ Reminder',bills:'＋ Invoice'}[tab];
+  if(tab==='more')m={docs:'＋ Doctor',lab:'＋ Lab case',exps:'＋ Expense',procs:'＋ Procedure',rx:'＋ Prescription',vis:'＋ Visit',cln:'＋ Clinic',ern:'＋ Payout'}[F.m];
+  var f=$('#fab');f.style.display=m?'':'none';if(m)f.textContent=m;
+}
+function moreAdd(){var a={docs:docForm,lab:labForm,exps:expForm,procs:procForm,rx:function(){rxForm()},vis:function(){visForm()},cln:function(){clnForm()},ern:function(){payoutForm()}}[F.m];if(a)a()}
+function calView(){
+  var n=new Date(),m=new Date(n.getFullYear(),n.getMonth()+(F.cm||0),1),y=m.getFullYear(),mo=String(m.getMonth()+1).padStart(2,'0'),days=new Date(y,m.getMonth()+1,0).getDate(),off=m.getDay(),cnt={};
+  S.appts.forEach(function(a){if(a.status!=='Cancelled'&&(a.dt||'').slice(0,7)===y+'-'+mo){var k=a.dt.slice(8,10);cnt[k]=(cnt[k]||0)+1}});
+  var h=chips('a',['Today','Upcoming','Calendar','All'].concat(APPT.slice(0,4)))+'<div class="row"><button class="s" data-cal="-1">‹</button><b>'+esc(m.toLocaleDateString('en-IN',{month:'long',year:'numeric'}))+'</b><button class="s" data-cal="1">›</button></div><div class="cal">';
+  'SMTWTFS'.split('').forEach(function(x){h+='<i>'+x+'</i>'});
+  for(var i=0;i<off;i++)h+='<span></span>';
+  for(var d=1;d<=days;d++){var k=String(d).padStart(2,'0'),ds=y+'-'+mo+'-'+k;h+='<button class="day'+(ds===(F.cd||td())?' on':'')+(ds===td()?' tdy':'')+'" data-cd="'+ds+'">'+d+(cnt[k]?'<em>'+cnt[k]+'</em>':'')+dots(ds)+'</button>'}
+  var sel=F.cd||td(),L=S.appts.filter(function(a){return (a.dt||'').slice(0,10)===sel}).sort(function(a,b){return a.dt<b.dt?-1:1});
+  return h+'</div><h2 style="margin-left:0">'+esc(sel)+'</h2>'+planCards(sel)+(L.length?L.map(apptCard).join(''):'<div class="empty">No appointments on this day.</div>');
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-m],[data-mb],[data-cal],[data-cd],[data-ed],[data-el],[data-ee],[data-ep],[data-seed],[data-rm],[data-ladv]');if(!t)return;var d=t.dataset;
+  if(d.m!=null){F.m=d.m;render()}else if(d.mb!=null){F.m='';render()}
+  else if(d.cal){F.cm=(F.cm||0)+(+d.cal);render()}else if(d.cd){F.cd=d.cd;render()}
+  else if(d.ed)docForm(byId(S.docs,d.ed));else if(d.el)labForm(byId(S.labs,d.el));else if(d.ee)expForm(byId(S.exps,d.ee));else if(d.ep)procForm(byId(S.procs,d.ep));
+  else if(d.seed!=null)seedProcs();else if(d.rm)apptForm(null,d.rm);else if(d.ladv)advLab(d.ladv);
+});
+var DEFDOCS=[{name:'Dr. Marish Maurya',qual:'BDS, MDS',spec:'Orthodontics & Dentofacial Orthopedics'},{name:'Dr. Swati Srivastava',qual:'BDS, MDS',spec:'Oral & Maxillofacial Surgery'}];
+var CFG0={name:'EESHANI DENTAL, MAXILLOFACIAL & ORTHODONTIC CENTRE',short:'Eeshani Dental',tag:'Complete Dental Care for Your Family',addr:'Prateek Eye Centre, Near Taxi Stand, Tehsil Road, Mahmudabad, Sitapur, UP – 261203',phone:'',days:'MONDAY, WEDNESDAY, SATURDAY',timing:'10:00 AM – 02:00 PM',theme:'#15908f',mode:'auto'};
+var CCS=['Pain','Swelling','Hypersensitivity to cold/heat','Pus Discharge','Cavity','Dirty Teeth','Bleeding Gums','Traumatic Injury','Irregular Teeth','Missing Teeth','Bad Breath'];
+var MHS=['Hypertension','Diabetes','Drug Allergy','Pregnancy'];
+var SWS=['#15908f','#14235c','#2f4bd8','#2e7d32','#7b3fa0','#b0243b','#d9730d','#37474f'];
+var RXD=null;
+function getCfg(){var c=S.cfg.find(function(x){return x.id==='main'})||{},o={};for(var k in CFG0)o[k]=(c[k]!=null&&c[k]!=='')?c[k]:CFG0[k];if(c.phone!=null)o.phone=c.phone;return o}
+function h2r(h){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)||0})}
+function r2h(a){return '#'+a.map(function(v){return Math.round(v).toString(16).padStart(2,'0')}).join('')}
+function lumi(a){return (0.299*a[0]+0.587*a[1]+0.114*a[2])/255}
+function applyTheme(){
+  var c=getCfg(),R=document.documentElement,m=c.mode;
+  if(m==='auto')R.removeAttribute('data-theme');else R.setAttribute('data-theme',m);
+  var dark=m==='dark'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),a=h2r(curClinic()?(curClinic().color||c.theme):c.theme);
+  if(dark&&lumi(a)<.5)a=a.map(function(v){return v+(255-v)*.5});
+  R.style.setProperty('--pri',r2h(a));R.style.setProperty('--prit',lumi(a)>.62?'#101828':'#ffffff');
+  var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c.theme;
+}
+function setTheme(p){save('cfg',Object.assign({},getCfg(),p,{id:'main'}))}
+function letterhead(small){
+  var cl=curClinic();
+  if(cl)return '<div class="lh"><div class="lhn">'+esc(cl.name)+'</div><div class="lha">📍 '+esc(cl.addr||'')+(cl.phone?' · '+esc(cl.phone):'')+'</div>'+(small?'':'<div class="lhdocs"><div class="lhd1"><b>'+esc(cl.docname||'')+'</b><div>'+esc(cl.docqual||'')+'</div><div>Visiting Consultant</div></div></div>')+'</div>';
+  var c=getCfg(),D=S.docs.length?S.docs:DEFDOCS;
+  var dh=D.map(function(d){return '<div class="lhd1"><b>'+esc(d.name)+'</b><div>'+esc(d.qual||'')+'</div><div>'+esc(d.spec||'')+'</div></div>'}).join('');
+  return '<div class="lh"><div class="lhn">'+esc(c.name)+'</div>'+(small?'':'<div class="lht">'+esc(c.tag)+'</div>')+'<div class="lha">📍 '+esc(c.addr)+(c.phone?' · '+esc(c.phone):'')+'</div>'+
+   (small?'':'<div class="lhdocs">'+dh+'</div><div class="lhs">Clinic Days: '+esc(c.days)+' &nbsp;|&nbsp; Timing: '+esc(c.timing)+'</div>')+'</div>';
+}
+function plug(n){var C=window.Capacitor;return C&&((C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n)))}
+function doPrint(mode,title){
+  document.body.classList.toggle('psheet',mode==='sheet');
+  var P=plug('PrintPage');
+  if(P&&P.print){P.print({name:(title||'Eeshani Dental')+' '+td()}).catch(function(e){alert('Could not open print: '+(e&&e.message||e))})}
+  else{if(!window.Capacitor)alert('In the web version use the page menu: Export → PDF. The Android app prints directly.');try{window.print()}catch(e){}}
+}
+function receipt(id){
+  var b=byId(S.bills,id),p=pat(b.pid)||{};
+  var h='<div class="row noprint"><h1>Receipt</h1><span><button class="s p" id="pr">Print / PDF</button> <button class="s" id="x">Close</button></span></div>'+letterhead(true)+
+   '<div class="t">Invoice '+esc(b.no)+'</div><div class="m">Date '+esc(b.date)+'</div>'+
+   '<div style="margin:8px 0"><b>'+esc(p.name||'')+'</b><div class="m">'+esc(p.code||'')+' · '+esc(p.mobile||'')+'</div></div>'+
+   '<div class="row"><span>'+esc(b.desc||b.type||'Treatment')+'</span><span>'+inr(b.amount)+'</span></div>'+(+b.discount?'<div class="row"><span>Discount</span><span>-'+inr(b.discount)+'</span></div>':'')+
+   '<div class="row"><b>Net amount</b><b>'+inr(net(b))+'</b></div><div class="m" style="margin-top:10px">Payments</div>'+
+   ((b.pays||[]).map(function(x){return '<div class="row"><span>'+esc(x.date)+' · '+esc(x.mode)+'</span><span>'+inr(x.amt)+'</span></div>'}).join('')||'<div class="m">None</div>')+
+   '<div class="row" style="margin-top:8px"><b>Balance due</b><b>'+inr(Math.max(bal(b),0))+'</b></div>';
+  $('#sh').innerHTML=h;$('#ov').classList.add('on');$('#x').onclick=closeSheet;$('#pr').onclick=function(){doPrint('sheet','Receipt '+(b.no||''))};
+}
+function seedDocs(){DEFDOCS.forEach(function(x){var o={name:x.name,qual:x.qual,spec:x.spec,dept:'Dental'};for(var k=0;k<7;k++)o['a'+k]=(k===0||k===2||k===5);save('docs',o)})}
+/* ----- tooth chart ----- */
+function chartHTML(sel,edit){
+  function half(a,pre){return a.map(function(n){var k=pre+n;return '<b class="tc'+(sel.indexOf(k)>=0?' on':'')+'"'+(edit?' data-th="'+k+'"':'')+'>'+n+'</b>'}).join('')}
+  function row(a,b,u,pre){return '<div class="tcr"><div class="tch">'+half(a,pre+u+'R')+'</div><i class="tcb"></i><div class="tch">'+half(b,pre+u+'L')+'</div></div>'}
+  var A=[8,7,6,5,4,3,2,1],B=[1,2,3,4,5,6,7,8],C=['E','D','C','B','A'],D=['A','B','C','D','E'];
+  return '<div class="tcw">'+row(A,B,'U','')+row(A,B,'L','')+'</div><div class="tcw">'+row(C,D,'U','d')+row(C,D,'L','d')+'</div>';
+}
+/* ----- prescription ----- */
+function chk(name,arr){return function(x){return '<label class="ck"><input type="checkbox" data-ck="'+name+'" value="'+esc(x)+'"'+(arr.indexOf(x)>=0?' checked':'')+'> '+esc(x)+'</label>'}}
+function rxForm(r,pid){
+  var d=r?JSON.parse(JSON.stringify(r)):{date:td(),pid:pid||'',doctor:docOpts()[0],cc:[],mh:[],teeth:[]};
+  d.cc=d.cc||[];d.mh=d.mh||[];d.teeth=d.teeth||[];RXD=d;
+  var opt=function(o,v){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'};
+  var h='<div class="row"><h1>'+(r?'Edit':'New')+' prescription</h1><button class="s" id="x">Close</button></div>'+
+   '<label>Patient *</label><select id="rp">'+ptOpts().map(function(o){return opt(o,d.pid)}).join('')+'</select>'+
+   '<div class="two"><div><label>Date</label><input type="date" id="rd" value="'+esc(d.date)+'"></div><div><label>Doctor</label><select id="rdoc">'+docOpts().map(function(n){return opt([n,n],d.doctor)}).join('')+'</select></div></div>'+
+   '<label>C.C. / Chief complaints</label><div class="cks">'+CCS.map(chk('cc',d.cc)).join('')+'</div><input id="rcco" placeholder="Others (write here)" value="'+esc(d.cco||'')+'">'+
+   '<label>Teeth (tap to mark)</label>'+chartHTML(d.teeth,true)+
+   '<label>Medical history</label><div class="cks">'+MHS.map(chk('mh',d.mh)).join('')+'</div><input id="rmho" placeholder="Others (write here)" value="'+esc(d.mho||'')+'">'+
+   '<label>O/E</label><textarea id="roe" rows="2">'+esc(d.oe||'')+'</textarea><label>Diagnosis</label><textarea id="rdx" rows="2">'+esc(d.dx||'')+'</textarea>'+
+   '<label>Treatment / Prescription</label><textarea id="rtx" rows="6">'+esc(d.tx||'')+'</textarea><label>Next appointment</label><input type="date" id="rnx" value="'+esc(d.next||'')+'">'+
+   '<div class="row" style="margin-top:16px;gap:8px"><button class="p" id="r1" style="flex:1">Save</button><button class="p" id="r2" style="flex:1">Save and print</button>'+(r?'<button class="d" id="r3">Delete</button>':'')+'</div>';
+  $('#sh').innerHTML=h;$('#ov').classList.add('on');$('#x').onclick=closeSheet;
+  function get(){
+    d.pid=$('#rp').value;if(!d.pid){alert('Select a patient');return null}
+    d.date=$('#rd').value||td();d.doctor=$('#rdoc').value;
+    ['cc','mh'].forEach(function(n){d[n]=[].map.call(document.querySelectorAll('#sh [data-ck='+n+']:checked'),function(e){return e.value})});
+    d.cco=$('#rcco').value.trim();d.mho=$('#rmho').value.trim();d.oe=$('#roe').value.trim();d.dx=$('#rdx').value.trim();d.tx=$('#rtx').value.trim();d.next=$('#rnx').value;
+    return d;
+  }
+  $('#r1').onclick=function(){var o=get();if(o){closeSheet();save('rx',o)}};
+  $('#r2').onclick=function(){var o=get();if(o){save('rx',o);rxView(o,true)}};
+  if(r)$('#r3').onclick=function(){if(confirm('Delete this prescription?')){closeSheet();del('rx',r.id)}};
+}
+function rxView(r,go){
+  RXD=null;var p=pat(r.pid)||{};
+  function boxes(list,sel,other){return list.map(function(x){return '<span>'+((sel||[]).indexOf(x)>=0?'☑ ':'☐ ')+esc(x)+'</span>'}).join('')+'<span>'+(other?'☑ Others: '+esc(other):'☐ Others ________')+'</span>'}
+  var h='<div class="row noprint"><h1>Prescription</h1><span><button class="s p" id="rpp">Print / PDF</button> <button class="s" id="rpe">Edit</button> <button class="s" id="x">Close</button></span></div><div class="rxp">'+letterhead(false)+
+   '<div class="rxl"><span>Pt. Reg. No.: <u>'+esc(p.code||'')+'</u></span><span>Date: <u>'+esc(r.date)+'</u></span></div>'+
+   '<div class="rxl"><span>Pt. Name: <u>'+esc((p.desig?p.desig+' ':'')+(p.name||''))+'</u></span><span>Age/Sex: <u>'+esc((p.age?p.age+' '+(p.ageUnit||'')+' / ':'')+(p.gender||''))+'</u></span></div>'+
+   '<div class="rxh">C.C. / Chief Complaints:</div><div class="rxc">'+boxes(CCS,r.cc,r.cco)+'</div>'+chartHTML(r.teeth||[],false)+
+   '<div class="rxh">Medical History:</div><div class="rxc">'+boxes(MHS,r.mh,r.mho)+'</div>'+
+   '<div class="rxh">O/E:</div><div class="rxt">'+esc(r.oe||'')+'</div><div class="rxh">Diagnosis:</div><div class="rxt">'+esc(r.dx||'')+'</div>'+
+   '<div class="rxh">Treatment / Prescription:</div><div class="rxt" style="min-height:150px">'+esc(r.tx||'')+'</div>'+
+   '<div class="rxl" style="margin-top:12px"><span>Next Appointment: <u>'+esc(r.next||'')+'</u></span><span>'+esc(r.doctor||'')+'</span></div><div class="foot">NOT FOR MEDICO-LEGAL PURPOSE</div></div>';
+  $('#sh').innerHTML=h;$('#ov').classList.add('on');$('#x').onclick=closeSheet;
+  $('#rpp').onclick=function(){doPrint('sheet','Prescription '+(p.name||''))};
+  $('#rpe').onclick=function(){closeSheet();rxForm(r)};
+  if(go)setTimeout(function(){doPrint('sheet','Prescription '+(p.name||''))},400);
+}
+function vRx(){
+  var L=S.rx.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return L.length?L.map(function(r){return '<div class="card" data-rx="'+r.id+'"><div class="row"><div><div class="t">'+esc(pname(r.pid))+'</div><div class="m">'+esc(r.date)+' · '+esc(r.doctor||'')+(r.dx?' · '+esc(r.dx.slice(0,50)):'')+'</div></div><span class="tag">Open</span></div></div>'}).join(''):'<div class="empty">No prescriptions yet.<br>Tap ＋ Prescription to write one.</div>';
+}
+/* ----- settings and theme ----- */
+function vSet(){
+  var c=getCfg();
+  return '<div class="card"><div class="t">Theme colour</div><div class="m">Pick a colour for buttons, tabs and printed headings.</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:10px">'+
+   SWS.map(function(x){return '<button class="sw" data-sw="'+x+'" style="background:'+x+(c.theme===x?';outline:3px solid var(--tx)':'')+'"></button>'}).join('')+
+   '<input type="color" id="thc" value="'+esc(c.theme)+'" style="width:44px;height:36px;padding:2px"></div>'+
+   '<label>Appearance</label><select id="thm"><option value="auto"'+(c.mode==='auto'?' selected':'')+'>Follow phone setting</option><option value="light"'+(c.mode==='light'?' selected':'')+'>Light</option><option value="dark"'+(c.mode==='dark'?' selected':'')+'>Dark</option></select></div>'+
+   lockCard()+'<div class="card"><div class="t">Clinic details</div><div class="m">'+esc(c.name)+'<br>'+esc(c.addr)+'<br>'+esc(c.days)+' · '+esc(c.timing)+'</div><button class="p" data-sf="1" style="margin-top:10px">Edit clinic details</button></div>';
+}
+function setForm(){
+  sheet('Clinic details',[{k:'name',l:'Clinic name (printed heading)'},{k:'short',l:'Short name (app header)'},{k:'tag',l:'Tagline'},{k:'addr',l:'Address',t:'textarea'},{k:'phone',l:'Phone / WhatsApp'},{k:'days',l:'Clinic days'},{k:'timing',l:'Timing'}],getCfg(),function(o){save('cfg',Object.assign({},getCfg(),o,{id:'main'}))});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-rx],[data-th],[data-sd],[data-sw],[data-sf]');if(!t)return;var d=t.dataset;
+  if(d.rx)rxView(byId(S.rx,d.rx));
+  else if(d.th&&RXD){var i=RXD.teeth.indexOf(d.th);if(i<0)RXD.teeth.push(d.th);else RXD.teeth.splice(i,1);t.classList.toggle('on')}
+  else if(d.sd!=null)seedDocs();else if(d.sw)setTheme({theme:d.sw});else if(d.sf!=null)setForm();
+});
+document.addEventListener('change',function(e){if(e.target.id==='thc')setTheme({theme:e.target.value});else if(e.target.id==='thm')setTheme({mode:e.target.value})});
+$('#pgp').onclick=function(){doPrint('page','Eeshani Dental')};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-pb]');if(t)receipt(t.dataset.pb)});
+/* ===== multi-clinic: scoping, schedule, earnings ===== */
+function cidOf(x){return x.cid||'own'}
+function project(){COLS.forEach(function(c){S[c]=SCOPED.indexOf(c)>=0?R[c].filter(function(x){return cidOf(x)===CUR}):R[c]})}
+function curClinic(){return CUR==='own'?null:byId(R.clinics,CUR)}
+function renderCS(){
+  var s=$('#cs'),h='<option value="own">'+esc(getCfg().short)+' (my clinic)</option>'+R.clinics.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('');
+  if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=CUR;
+}
+$('#cs').onchange=function(){CUR=this.value;try{localStorage.setItem('tkdental.cur',CUR)}catch(e){}F.m='';tab='home';project();render()};
+function gOf(c,x){return c==='clinics'?x.id:x.cid}
+function backupData(){
+  var d={};COLS.forEach(function(c){
+    if(SCOPED.indexOf(c)>=0)d[c]=R[c].filter(function(x){return cidOf(x)===CUR});
+    else if(CUR==='own')d[c]=R[c];
+    else if(GL.indexOf(c)>=0)d[c]=R[c].filter(function(x){return gOf(c,x)===CUR});
+    else d[c]=[]});
+  return {app:'eeshani-dental',scope:CUR,exported:new Date().toISOString(),data:d};
+}
+function restoreData(j){
+  var d=j.data||j,sc=j.scope||'own';
+  if(sc!==CUR){alert('This backup belongs to a different clinic. Switch to that clinic (top of the screen) and restore again.');return}
+  if(!confirm('Replace the records of THIS clinic on this phone with the backup?'))return;
+  COLS.forEach(function(c){var inc=Array.isArray(d[c])?d[c]:[];
+    if(SCOPED.indexOf(c)>=0)R[c]=R[c].filter(function(x){return cidOf(x)!==CUR}).concat(inc.map(function(x){x.cid=CUR;return x}));
+    else if(CUR==='own')R[c]=inc;
+    else if(GL.indexOf(c)>=0)R[c]=R[c].filter(function(x){return gOf(c,x)!==CUR}).concat(inc);
+    lsSave(c)});
+  project();render();alert('Backup restored.');
+}
+function shareFile(name,text,mime){
+  var FS=plug('Filesystem'),SH=plug('Share');
+  if(FS&&SH){FS.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'}).then(function(r){return SH.share({title:name,url:r.uri})}).catch(function(e){if(!/cancel/i.test((e&&e.message)||''))alert('Could not share: '+(e&&e.message||e))});return}
+  if(dl){dl.save({filename:name,data:text}).catch(function(){alert('File was not saved.')});return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain'}));a.download=name;a.click();
+}
+/* ----- schedule logic ----- */
+function dow(ds){return new Date(ds+'T00:00:00').getDay()}
+function hits(v,ds){
+  if((v.skip||[]).indexOf(ds)>=0)return false;
+  if(v.type==='once')return v.date===ds;
+  return ds>=v.date&&(!v.until||ds<=v.until)&&(v.dows||[]).indexOf(dow(ds))>=0;
+}
+function visitsOn(ds){return R.visits.filter(function(v){return hits(v,ds)})}
+function clinicInfo(id){var c=byId(R.clinics,id);return c?{name:c.name,color:c.color||'#d9730d',addr:c.addr}:{name:'Leave / blocked',color:'#6a7089',addr:''}}
+function ownSlot(){
+  var c=getCfg(),map={MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6,SUN:0},d=[];
+  Object.keys(map).forEach(function(k){if(new RegExp(k,'i').test(c.days))d.push(map[k])});
+  var m=String(c.timing).match(/\d{1,2}(:\d{2})?\s*(AM|PM)/gi)||[];
+  function p(x){var q=/(\d{1,2}):?(\d{2})?\s*(AM|PM)/i.exec(x||'');if(!q)return '';return String((+q[1]%12)+(/pm/i.test(q[3])?12:0)).padStart(2,'0')+':'+(q[2]||'00')}
+  return {dows:d,from:p(m[0]),to:p(m[1])};
+}
+function dayPlan(ds){
+  var o=ownSlot(),p=[];
+  if(o.dows.indexOf(dow(ds))>=0)p.push({name:getCfg().short,color:getCfg().theme,from:o.from,to:o.to});
+  visitsOn(ds).forEach(function(v){var c=clinicInfo(v.cid);p.push({name:v.cid==='leave'?'Leave':c.name,color:c.color,from:v.from,to:v.to})});
+  return p;
+}
+function whereCard(){
+  function ln(p){return p.map(function(x){return '<b style="color:'+esc(x.color)+'">'+esc(x.name)+'</b>'+(x.from?' '+esc(x.from)+'–'+esc(x.to):'')}).join(' · ')||'<span class="m">Nothing scheduled</span>'}
+  return '<div class="card"><div class="m">TODAY YOU ARE AT</div><div>'+ln(dayPlan(td()))+'</div><div class="m" style="margin-top:6px">TOMORROW</div><div>'+ln(dayPlan(tm()))+'</div></div>';
+}
+function dots(ds){var v=visitsOn(ds);return v.length?'<span class="dots">'+v.map(function(x){return '<u style="background:'+esc(clinicInfo(x.cid).color)+'"></u>'}).join('')+'</span>':''}
+function planCards(ds){
+  var o=ownSlot(),h='';
+  if(o.dows.indexOf(dow(ds))>=0)h+='<div class="card" style="border-left:6px solid '+esc(getCfg().theme)+'"><div class="t">'+esc(getCfg().short)+' – clinic day</div><div class="m">'+esc(getCfg().timing)+'</div></div>';
+  visitsOn(ds).forEach(function(v){var c=clinicInfo(v.cid);
+    h+='<div class="card" style="border-left:6px solid '+esc(c.color)+'"><div class="row"><div><div class="t">'+esc(v.cid==='leave'?'Leave / blocked':'Visit: '+c.name)+'</div><div class="m">'+esc((v.from||'')+'–'+(v.to||''))+(c.addr?' · '+esc(c.addr):'')+'</div></div><div>'+(v.type==='weekly'?'<button class="s" data-vsk="'+v.id+'|'+ds+'">Skip day</button> ':'')+'<button class="s" data-ev="'+v.id+'">Edit</button></div></div></div>'});
+  return h;
+}
+function addMin(t,k){var p=String(t).split(':'),x=(+p[0])*60+(+p[1])+k;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function ov(a1,a2,b1,b2){if(!a1||!a2||!b1||!b2)return true;return a1<b2&&b1<a2}
+function conflicts(v){
+  var m=[],n=0,o=ownSlot();
+  for(var i=0;i<84;i++){
+    var d=new Date();d.setDate(d.getDate()+i);var ds=ymd(d);if(!hits(v,ds))continue;
+    var lab=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+    if(v.cid!=='leave'&&o.dows.indexOf(d.getDay())>=0&&ov(v.from,v.to,o.from,o.to)){n++;if(m.length<4)m.push(lab+': overlaps '+getCfg().short+' clinic hours')}
+    R.visits.forEach(function(w){if(w.id!==v.id&&hits(w,ds)&&ov(v.from,v.to,w.from,w.to)){n++;if(m.length<4)m.push(lab+': overlaps another visit ('+clinicInfo(w.cid).name+')')}});
+    var ap=R.appts.filter(function(a){var t=(a.dt||'').slice(11,16);return cidOf(a)==='own'&&a.status!=='Cancelled'&&a.status!=='No-show'&&(a.dt||'').slice(0,10)===ds&&ov(v.from,v.to,t,addMin(t,30))}).length;
+    if(ap){n++;if(m.length<4)m.push(lab+': '+ap+' booked appointment(s) at '+getCfg().short)}
+  }
+  return {n:n,m:m};
+}
+var WD=[['w1','Mon',1],['w2','Tue',2],['w3','Wed',3],['w4','Thu',4],['w5','Fri',5],['w6','Sat',6],['w0','Sun',0]];
+function clinicOpts(leave){var a=[['','Select clinic']].concat(R.clinics.map(function(c){return [c.id,c.name]}));if(leave)a.push(['leave','Leave / blocked']);return a}
+function visForm(v){
+  var f=[{k:'cid',l:'Clinic',t:'select',o:clinicOpts(true),r:1},{k:'type',l:'Schedule',t:'select',o:[['weekly','Repeats every week'],['once','Single day']],d:'weekly'},
+    {k:'date',l:'Start date (or the day)',t:'date',d:td(),r:1}];
+  WD.forEach(function(w){f.push({k:w[0],l:'Every '+w[1],t:'check'})});
+  f.push({k:'until',l:'Repeat until (optional)',t:'date'},{k:'from',l:'From',t:'time',d:'10:00'},{k:'to',l:'To',t:'time',d:'14:00'},{k:'note',l:'Note'});
+  var vals=Object.assign({},v||{});(vals.dows||[]).forEach(function(i){vals['w'+i]=true});
+  sheet(v&&v.id?'Edit visit':'Add visit',f,vals,function(o){
+    o.dows=[0,1,2,3,4,5,6].filter(function(i){return o['w'+i]});for(var i=0;i<7;i++)delete o['w'+i];
+    if(o.type==='weekly'&&!o.dows.length){alert('Tick at least one weekday.');return}
+    if(o.from&&o.to&&o.to<=o.from){alert('End time must be after start time.');return}
+    var c=conflicts(o);
+    if(c.n&&!confirm('Clashes found ('+c.n+'):\n'+c.m.join('\n')+'\n\nSave anyway?')){visForm(Object.assign({},o));return}
+    save('visits',o);
+  },v&&v.id?function(){del('visits',v.id)}:null);
+}
+function descV(v){
+  var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return (v.type==='once'?'On '+v.date:'Every '+[1,2,3,4,5,6,0].filter(function(i){return (v.dows||[]).indexOf(i)>=0}).map(function(i){return D[i]}).join(', ')+' from '+v.date+(v.until?' until '+v.until:''))+(v.from?' · '+v.from+'–'+v.to:'');
+}
+function vVis(){
+  var L=R.visits.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return '<div style="margin:6px 0"><button class="s p" data-ics="1">Export to phone calendar (.ics)</button></div>'+
+   (L.length?L.map(function(v){var c=clinicInfo(v.cid);return '<div class="card" style="border-left:6px solid '+esc(c.color)+'"><div class="row"><div><div class="t">'+esc(c.name)+'</div><div class="m">'+esc(descV(v))+'</div>'+(v.note?'<div class="m">'+esc(v.note)+'</div>':'')+'</div><button class="s" data-ev="'+v.id+'">Edit</button></div></div>'}).join(''):'<div class="empty">No visits scheduled.<br>Tap ＋ Visit to add one. Visits show on the Appointments calendar.</div>');
+}
+function exportICS(){
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eeshani Dental//Visits//EN'],now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  for(var i=0;i<120;i++){var d=new Date();d.setDate(d.getDate()+i);var ds=ymd(d);
+    visitsOn(ds).forEach(function(v){var c=clinicInfo(v.cid),k=ds.replace(/-/g,'');
+      L.push('BEGIN:VEVENT','UID:'+v.id+'-'+k+'@eeshani','DTSTAMP:'+now,'DTSTART:'+k+'T'+(v.from||'09:00').replace(':','')+'00','DTEND:'+k+'T'+(v.to||'17:00').replace(':','')+'00',
+        'SUMMARY:'+(v.cid==='leave'?'Leave':'Visit - '+c.name).replace(/[,;]/g,' '),'LOCATION:'+String(c.addr||'').replace(/[,;]/g,' '),'END:VEVENT')})}
+  L.push('END:VCALENDAR');
+  shareFile('visiting-schedule.ics',L.join('\r\n'),'text/calendar');
+}
+/* ----- clinics ----- */
+var PAYT=['Fixed per visit','Percentage of collections','Per procedure','Other'];
+function clnForm(c){
+  sheet(c?'Edit clinic':'Add visiting clinic',[
+    {k:'name',l:'Clinic name (printed heading)',r:1},{k:'addr',l:'Address'},{k:'phone',l:'Clinic phone'},{k:'contact',l:'Contact person'},
+    {k:'color',l:'Calendar colour',t:'color',d:'#d9730d'},{k:'docname',l:'Your name on prescriptions',d:docOpts()[0]},{k:'docqual',l:'Your qualification (e.g. BDS, MDS)'},
+    {k:'pay',l:'How you are paid',t:'select',o:PAYT,d:PAYT[0]},{k:'rate',l:'Rate (₹ per visit, or % of collections)',t:'number'},{k:'notes',l:'Notes'}
+  ],c,function(o){save('clinics',o)},c?function(){
+    var used=SCOPED.some(function(k){return R[k].some(function(x){return x.cid===c.id})})||R.visits.some(function(v){return v.cid===c.id});
+    if(used){alert('This clinic has patients, visits or other records. Remove those first, or keep the clinic.');return}
+    if(CUR===c.id){CUR='own';project()}del('clinics',c.id)}:null);
+}
+function vCln(){
+  return R.clinics.length?R.clinics.map(function(c){return '<div class="card" style="border-left:6px solid '+esc(c.color||'#d9730d')+'"><div class="row"><div><div class="t">'+esc(c.name)+'</div><div class="m">'+esc(c.addr||'')+(c.phone?' · '+esc(c.phone):'')+'</div><div class="m">'+esc(c.pay||'')+(c.rate?' · '+(c.pay==='Percentage of collections'?c.rate+'%':inr(c.rate)):'')+'</div></div><div><button class="s p" data-sc="'+c.id+'">Open</button> <button class="s" data-ec="'+c.id+'">Edit</button></div></div></div>'}).join('')+
+   '<div class="m" style="margin-top:8px">“Open” switches to that clinic. Its patients, appointments, prescriptions and bills are kept separate from Eeshani.</div>':'<div class="empty">No visiting clinics yet.<br>Tap ＋ Clinic to add one.</div>';
+}
+/* ----- earnings ----- */
+function payoutForm(p){
+  sheet(p?'Edit payout':'Record payout received',[{k:'cid',l:'Clinic',t:'select',o:clinicOpts(false),r:1},{k:'date',l:'Date',t:'date',d:td()},{k:'amt',l:'Amount (₹)',t:'number',r:1},{k:'note',l:'Note'}],p,function(o){save('payouts',o)},p?function(){del('payouts',p.id)}:null);
+}
+function vErn(){
+  var P=F.e||'All',t=td(),f=P==='This month'?t.slice(0,8)+'01':'0000-00-00';
+  function inP(d){return d&&d>=f&&d<=t}
+  var h=chips('e',['All','This month']);
+  if(!R.clinics.length)h+='<div class="empty">Add a visiting clinic first (More → Clinics).</div>';
+  R.clinics.forEach(function(c){
+    var n=0;R.visits.filter(function(v){return v.cid===c.id}).forEach(function(v){
+      for(var d=new Date((v.date>f?v.date:f)+'T00:00:00');ymd(d)<=t&&(!v.until||ymd(d)<=v.until);d.setDate(d.getDate()+1)){if(hits(v,ymd(d)))n++}});
+    var pts=R.appts.filter(function(a){return a.cid===c.id&&a.status==='Checked Out'&&inP((a.dt||'').slice(0,10))}).length,col=0;
+    R.bills.forEach(function(b){if(b.cid===c.id)(b.pays||[]).forEach(function(x){if(inP(x.date))col+=+x.amt||0})});
+    var exp=sum(R.exps.filter(function(x){return x.cid===c.id&&inP(x.date)}),function(x){return x.amt}),
+        rec=sum(R.payouts.filter(function(x){return x.cid===c.id&&inP(x.date)}),function(x){return x.amt}),
+        rate=+c.rate||0,earn=c.pay==='Fixed per visit'?n*rate:c.pay==='Percentage of collections'?col*rate/100:null;
+    h+='<div class="card" style="border-left:6px solid '+esc(c.color||'#d9730d')+'"><div class="t">'+esc(c.name)+'</div><div class="m">'+esc(c.pay||'')+'</div><div class="grid" style="margin-top:8px">'+
+      st('Visits (not skipped)',n)+st('Patients seen',pts)+st('Collected there',inr(col))+st('Your earning',earn==null?'Enter manually':inr(earn))+st('Received',inr(rec))+st('Pending',earn==null?'—':inr(Math.max(earn-rec,0)))+'</div>'+(exp?'<div class="m" style="margin-top:6px">Travel and other expenses: '+inr(exp)+'</div>':'')+'</div>';
+  });
+  var po=R.payouts.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  if(po.length)h+='<h2 style="margin-left:0">Payouts received</h2>'+po.map(function(p){return '<div class="card"><div class="row"><div><div class="t">'+esc(clinicInfo(p.cid).name)+'</div><div class="m">'+esc(p.date)+(p.note?' · '+esc(p.note):'')+'</div></div><div><b>'+inr(p.amt)+'</b> <button class="s" data-epo="'+p.id+'">Edit</button></div></div></div>'}).join('');
+  return h;
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-sc],[data-ec],[data-ev],[data-vsk],[data-ics],[data-epo]');if(!t)return;var d=t.dataset;
+  if(d.sc){CUR=d.sc;try{localStorage.setItem('tkdental.cur',CUR)}catch(x){}F.m='';tab='home';project();render()}
+  else if(d.ec)clnForm(byId(R.clinics,d.ec));
+  else if(d.ev)visForm(byId(R.visits,d.ev));
+  else if(d.vsk){var a=d.vsk.split('|'),v=Object.assign({},byId(R.visits,a[0]));v.skip=(v.skip||[]).concat(a[1]);save('visits',v)}
+  else if(d.ics!=null)exportICS();
+  else if(d.epo)payoutForm(byId(R.payouts,d.epo));
+});
+/* ===== security: PIN lock, encrypted backups, backup reminder ===== */
+var LK=null,locked=false,lastAct=Date.now(),hiddenAt=0,failN=0,waitUntil=0;
+try{LK=JSON.parse(localStorage.getItem('tkdental.lock')||'null')}catch(e){}
+function b64(buf){var a=new Uint8Array(buf),s='',i;for(i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
+function ub64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function kdf(pw,salt,it){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},k,256)})}
+function enc(text,pw){
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return kdf(pw,salt,150000).then(function(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])})
+   .then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(text))})
+   .then(function(ct){return JSON.stringify({enc:1,v:1,iter:150000,salt:b64(salt),iv:b64(iv),data:b64(ct)})});
+}
+function dec(j,pw){
+  return kdf(pw,ub64(j.salt),j.iter).then(function(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])})
+   .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(j.iv)},k,ub64(j.data))})
+   .then(function(pt){return new TextDecoder().decode(pt)});
+}
+/* ----- lock screen ----- */
+function lockNow(){if(!LK)return;locked=true;$('#lk').style.display='flex';$('#lkp').value='';$('#lkm').textContent=''}
+$('#lku').onclick=tryUnlock;
+$('#lkp').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock()});
+['click','touchstart','keydown','scroll'].forEach(function(ev){document.addEventListener(ev,function(){if(!locked)lastAct=Date.now()},true)});
+setInterval(function(){if(LK&&!locked&&Date.now()-lastAct>Math.max(LK.t,2)*60000)lockNow()},10000);
+document.addEventListener('visibilitychange',function(){
+  if(!LK)return;
+  if(document.hidden){hiddenAt=Date.now();if(LK.t===0)lockNow()}
+  else if(!locked&&hiddenAt&&Date.now()-hiddenAt>=LK.t*60000)lockNow();
+});
+function pinForm(){
+  var f=[];if(LK)f.push({k:'cur',l:'Current PIN',t:'password',num:1,r:1});
+  f.push({k:'pin',l:'New PIN (4 to 8 digits)',t:'password',num:1,r:1},{k:'pin2',l:'Repeat new PIN',t:'password',num:1,r:1},
+    {k:'t',l:'Lock after',t:'select',o:[['0','As soon as I leave the app'],['1','1 minute'],['2','2 minutes'],['5','5 minutes']],d:LK?String(LK.t):'2'});
+  sheet(LK?'Change PIN':'Set PIN',f,{},function(o){
+    if(!/^\d{4,8}$/.test(o.pin)||o.pin!==o.pin2){alert('The PIN must be 4 to 8 digits and both entries must match.');return pinForm()}
+    var go=function(){var salt=crypto.getRandomValues(new Uint8Array(16));
+      kdf(o.pin,salt,120000).then(function(h){LK={s:b64(salt),h:b64(h),t:+o.t};try{localStorage.setItem('tkdental.lock',JSON.stringify(LK))}catch(e){}
+        alert('PIN saved. If you forget it, the only way back in is to clear the app data, which erases all records on this phone. Keep your backups safe.');render()})};
+    if(LK)kdf(o.cur,ub64(LK.s),120000).then(function(h){if(b64(h)===LK.h)go();else alert('The current PIN is wrong.')});else go();
+  });
+}
+function pinOff(){
+  sheet('Turn off PIN lock',[{k:'cur',l:'Enter your PIN to confirm',t:'password',num:1,r:1}],{},function(o){
+    kdf(o.cur,ub64(LK.s),120000).then(function(h){if(b64(h)===LK.h){LK=null;LK2=null;try{localStorage.removeItem('tkdental.lock');localStorage.removeItem('tkdental.lock2')}catch(e){}render()}else alert('The PIN is wrong.')});
+  });
+}
+function lockCard(){
+  return '<div class="card"><div class="t">App lock</div>'+(LK?
+   '<div class="m">PIN lock is ON · locks '+(LK.t===0?'as soon as you leave the app':'after '+Math.max(LK.t,2)+' minutes of no use')+'.</div><div style="margin-top:10px"><button class="p" data-pin="1">Change PIN or timing</button> <button class="d" data-pinoff="1">Turn off</button></div>':
+   '<div class="m">Protect patient records with a PIN. Recommended, especially if the phone is shared.</div><button class="p" data-pin="1" style="margin-top:10px">Set PIN</button>')+(LK?staffCard():'')+'</div>';
+}
+/* ----- encrypted backup / restore ----- */
+function doBackup(){
+  sheet('Back up '+(curClinic()?curClinic().name:getCfg().short),[
+    {k:'pw',l:'Backup password (at least 6 characters). Keep it safe: without it the file cannot be opened.',t:'password',r:1},
+    {k:'pw2',l:'Repeat password',t:'password',r:1}],{},function(o){
+    if(o.pw.length<6||o.pw!==o.pw2){alert('The password must be at least 6 characters and both entries must match.');return doBackup()}
+    enc(JSON.stringify(backupData()),o.pw).then(function(t){
+      try{localStorage.setItem('tkdental.lastbk.'+CUR,String(Date.now()))}catch(e){}
+      shareFile('eeshani-dental-backup-'+CUR+'-'+td()+'.enc.json',t,'application/json');render();
+    }).catch(function(e){alert('Backup failed: '+(e&&e.message||e))});
+  });
+}
+function restoreFile(text){
+  var j;try{j=JSON.parse(text)}catch(e){alert('This file is not a valid backup.');return}
+  if(!j.enc){restoreData(j);return}
+  sheet('Restore backup',[{k:'pw',l:'Backup password',t:'password',r:1}],{},function(o){
+    dec(j,o.pw).then(function(t){restoreData(JSON.parse(t))}).catch(function(){alert('Wrong password, or the file is damaged.')});
+  });
+}
+function bkBanner(){
+  if(!R.patients.some(function(p){return cidOf(p)===CUR}))return '';
+  var t=0;try{t=+localStorage.getItem('tkdental.lastbk.'+CUR)||0}catch(e){}
+  var d=t?Math.floor((Date.now()-t)/864e5):999;
+  return d>=7?'<div class="card" style="border-left:6px solid var(--warn)"><div class="t">Back up your records</div><div class="m">'+(t?'Last backup was '+d+' days ago.':'No backup has been made yet.')+'</div><button class="s p" data-bk="1" style="margin-top:8px">Back up now</button></div>':'';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-pin],[data-pinoff],[data-bk]');if(!t)return;var d=t.dataset;
+  if(d.pin!=null)pinForm();else if(d.pinoff!=null)pinOff();else if(d.bk!=null)doBackup();
+});
+/* ===== recycle bin ===== */
+var BN={patients:'Patient',appts:'Appointment',followups:'Reminder',bills:'Invoice',docs:'Doctor',labs:'Lab case',exps:'Expense',procs:'Procedure',rx:'Prescription',visits:'Visit',clinics:'Clinic',payouts:'Payout'};
+var purged=false;
+function hardDel(c,id){
+  if(db){return db.collection(c).doc(id).delete().catch(function(){})}
+  R[c]=R[c].filter(function(x){return x.id!==id});lsSave(c);project();render();
+}
+function del(c,id){
+  if(c==='bin'||c==='cfg')return hardDel(c,id);
+  var rec=byId(R[c],id);if(!rec)return hardDel(c,id);
+  var cid=SCOPED.indexOf(c)>=0?cidOf(rec):((rec.cid&&rec.cid!=='leave')?rec.cid:'own');
+  return Promise.resolve(save('bin',{col:c,rec:rec,at:Date.now(),cid:cid})).then(function(){return hardDel(c,id)});
+}
+function pnameAny(id){var p=byId(R.patients,id);return p?p.name:'(deleted patient)'}
+function binLabel(b){
+  var r=b.rec,c=b.col,n='';
+  if(c==='patients')n=r.name;else if(c==='appts')n=pnameAny(r.pid)+' · '+(r.dt||'').replace('T',' ');
+  else if(c==='followups')n=(r.title||'')+' · '+pnameAny(r.pid);else if(c==='bills')n=(r.no||'')+' · '+pnameAny(r.pid)+' · '+inr(net(r));
+  else if(c==='docs'||c==='procs'||c==='clinics')n=r.name;else if(c==='labs')n=(r.work||'')+' · '+pnameAny(r.pid);
+  else if(c==='exps')n=(r.cat||'')+' · '+inr(r.amt);else if(c==='rx')n=pnameAny(r.pid)+' · '+r.date;
+  else if(c==='visits')n=descV(r);else if(c==='payouts')n=inr(r.amt)+' · '+r.date;
+  return (BN[c]||c)+': '+n;
+}
+function vBin(){
+  var L=S.bin.slice().sort(function(a,b){return b.at-a.at});
+  return '<div class="m" style="margin:6px 0">Deleted items wait here for 30 days, then are removed for good.</div>'+(L.length?'<button class="s d" data-binall="1">Empty bin</button>':'')+
+   (L.length?L.map(function(b){var left=Math.max(30-Math.floor((Date.now()-b.at)/864e5),0);
+    return '<div class="card"><div class="t">'+esc(binLabel(b))+'</div><div class="m">Deleted '+esc(new Date(b.at).toLocaleDateString('en-IN'))+' · '+left+' days left</div><div style="margin-top:8px"><button class="s p" data-binr="'+b.id+'">Restore</button> <button class="s d" data-bind="'+b.id+'">Delete forever</button></div></div>'}).join(''):'<div class="empty">The recycle bin is empty.</div>');
+}
+function purgeBin(){
+  if(purged||!R.bin.length)return;purged=true;
+  R.bin.filter(function(b){return Date.now()-b.at>30*864e5}).forEach(function(b){hardDel('bin',b.id)});
+}
+/* ===== staff PIN role ===== */
+var ROLE='owner',LK2=null;
+try{LK2=JSON.parse(localStorage.getItem('tkdental.lock2')||'null')}catch(e){}
+function isStaff(){return ROLE==='staff'}
+function canBill(){return !isStaff()||!!(LK2&&LK2.bill)}
+function menuOk(x){return isStaff()?['rx','docs','lab','recall','bday'].indexOf(x[0])>=0:true}
+function visTabs(){return TABS.filter(function(x){return !(x[0]==='bills'&&!canBill())})}
+function fin(h){return canBill()?h:''}
+function applyRole(){
+  var b=document.body.classList;b.toggle('staff',isStaff());b.toggle('nobill',!canBill());
+  if(isStaff())CUR='own';else{try{CUR=localStorage.getItem('tkdental.cur')||'own'}catch(e){}}
+  if(tab==='bills'&&!canBill())tab='home';
+  F.m='';project();render();
+}
+function tryUnlock(){
+  var now=Date.now();if(now<waitUntil){$('#lkm').textContent='Please wait '+Math.ceil((waitUntil-now)/1000)+' seconds';return}
+  var pin=$('#lkp').value;
+  kdf(pin,ub64(LK.s),120000).then(function(h){
+    if(b64(h)===LK.h)return 'owner';
+    if(!LK2)return null;
+    return kdf(pin,ub64(LK2.s),120000).then(function(h2){return b64(h2)===LK2.h?'staff':null});
+  }).then(function(r){
+    if(r){ROLE=r;locked=false;failN=0;lastAct=Date.now();$('#lk').style.display='none';$('#lkp').value='';$('#lkm').textContent='';applyRole()}
+    else{failN++;$('#lkp').value='';$('#lkm').textContent='Wrong PIN';if(failN>=5){var w=30*(failN-4);waitUntil=Date.now()+w*1000;$('#lkm').textContent='Too many attempts. Wait '+w+' seconds'}}
+  });
+}
+function staffForm(){
+  sheet(LK2?'Change staff PIN':'Set staff PIN',[
+    {k:'cur',l:'Your (owner) PIN, to confirm',t:'password',num:1,r:1},
+    {k:'pin',l:'Staff PIN (4 to 8 digits, different from yours)',t:'password',num:1,r:1},{k:'pin2',l:'Repeat staff PIN',t:'password',num:1,r:1},
+    {k:'bill',l:'Staff can see billing and payments',t:'check'}],{bill:LK2?LK2.bill:false},function(o){
+    if(!/^\d{4,8}$/.test(o.pin)||o.pin!==o.pin2){alert('The staff PIN must be 4 to 8 digits and both entries must match.');return staffForm()}
+    kdf(o.cur,ub64(LK.s),120000).then(function(h){
+      if(b64(h)!==LK.h){alert('Your owner PIN is wrong.');return}
+      return kdf(o.pin,ub64(LK.s),120000).then(function(h2){
+        if(b64(h2)===LK.h){alert('The staff PIN must be different from your own PIN.');return}
+        var salt=crypto.getRandomValues(new Uint8Array(16));
+        return kdf(o.pin,salt,120000).then(function(h3){LK2={s:b64(salt),h:b64(h3),bill:!!o.bill};try{localStorage.setItem('tkdental.lock2',JSON.stringify(LK2))}catch(e){}alert('Staff PIN saved.');render()});
+      });
+    });
+  });
+}
+function staffOff(){if(confirm('Remove the staff PIN? Staff will no longer be able to open the app.')){LK2=null;try{localStorage.removeItem('tkdental.lock2')}catch(e){}render()}}
+function staffCard(){
+  return '<div class="m" style="margin-top:12px"><b>Staff PIN</b> (for a receptionist): '+(LK2?'ON · '+(LK2.bill?'can see billing':'billing hidden')+'.':'not set.')+' Staff cannot see earnings, expenses, other clinics, settings, backups or the recycle bin.</div>'+
+   '<div style="margin-top:8px"><button class="p" data-spin="1">'+(LK2?'Change staff PIN':'Set staff PIN')+'</button>'+(LK2?' <button class="d" data-spoff="1">Remove</button>':'')+'</div>';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-spin],[data-spoff],[data-binr],[data-bind],[data-binall]');if(!t)return;var d=t.dataset;
+  if(d.spin!=null)staffForm();else if(d.spoff!=null)staffOff();
+  else if(d.binr){var b=byId(R.bin,d.binr);if(b)Promise.resolve(save(b.col,b.rec)).then(function(){return hardDel('bin',b.id)})}
+  else if(d.bind){if(confirm('Delete this item forever?'))hardDel('bin',d.bind)}
+  else if(d.binall!=null){if(confirm('Empty the recycle bin? This cannot be undone.'))S.bin.slice().forEach(function(b){hardDel('bin',b.id)})}
+});
+var TABS=[['home','🏠','Home'],['patients','👥','Patients'],['appts','📅','Appts'],['followups','🔔','Follow-up'],['bills','💳','Billing'],['more','☰','More']];
+function render(){
+  if(document.activeElement&&document.activeElement.id==='q')return;
+  $('#nav').innerHTML=visTabs().map(function(x){return '<button data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('');
+  var v={home:home,patients:patients,appts:appts,followups:followups,bills:bills,more:more}[tab]();
+  $('#app').innerHTML=v;purgeBin();applyTheme();$('#lh').innerHTML=letterhead(true);$('#hn').textContent='🦷 '+(curClinic()?curClinic().name:getCfg().short);renderCS();
+  fabSet();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-t],[data-f],[data-adv],[data-ea],[data-ef],[data-fd],[data-op],[data-bp],[data-eb]');if(!t)return;
+  var d=t.dataset;
+  if(d.t){tab=d.t;Q='';window.scrollTo(0,0);render()}
+  else if(d.f){F[d.f]=d.v;render()}
+  else if(d.adv){var a=S.appts.find(function(x){return x.id===d.adv}),o=['Confirmed','Arrived','With Dr','Checked Out'],i=o.indexOf(a.status);
+    if(i>=0&&i<3){var c=Object.assign({},a);c.status=o[i+1];save('appts',c)}else apptForm(a)}
+  else if(d.ea)apptForm(S.appts.find(function(x){return x.id===d.ea}));
+  else if(d.ef)fuForm(S.followups.find(function(x){return x.id===d.ef}));
+  else if(d.fd){var f=Object.assign({},S.followups.find(function(x){return x.id===d.fd}));f.status='Completed';save('followups',f)}
+  else if(d.op)openPatient(d.op);
+  else if(d.bp)payForm(S.bills.find(function(x){return x.id===d.bp}));
+  else if(d.eb)billForm(S.bills.find(function(x){return x.id===d.eb}));
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='q'){Q=e.target.value;var p=e.target.selectionStart;
+    var html=patients();var tmp=document.createElement('div');tmp.innerHTML=html;
+    var keep=$('#q');$('#app').innerHTML=html;var n=$('#q');n.focus();n.setSelectionRange(p,p)}
+});
+$('#ov').addEventListener('click',function(e){if(e.target.id==='ov')closeSheet()});
+$('#fab').onclick=function(){if(tab==='more'){moreAdd();return}({home:patientForm,patients:patientForm,appts:function(){apptForm()},followups:function(){fuForm()},bills:function(){billForm()}})[tab]()};
+$('#bk').onclick=doBackup;
+$('#rs').onclick=function(){$('#rf').click()};
+$('#rf').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){restoreFile(r.result)};r.readAsText(f);e.target.value=''};
+if(LK)lockNow();render();
+})();
+</script>
+</body>
+</html>
